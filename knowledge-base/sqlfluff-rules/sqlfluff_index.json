@@ -1,0 +1,890 @@
+[
+  {
+    "rule_code": "AL01",
+    "rule_name": "aliasing.table",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Implicit/explicit aliasing of table.\n\nAliasing of table to follow preference\n(requiring an explicit `AS` is the default).\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `aliasing.table`\n\n**Aliases**: `L011`\n\n**Groups**: `all`, `aliasing`\n\n**Configuration**\n\n- `aliasing`: Should alias have an explicit AS or is implicit aliasing required? Must be one of `['implicit', 'explicit']`.\n\n**Anti-pattern**\n\nIn this example, the alias `voo` is implicit.\n\n```\nSELECT\n    voo.a\nFROM foo voo\n```\n\n**Best practice**\n\nAdd `AS` to make it explicit.\n\n```\nSELECT\n    voo.a\nFROM foo AS voo\n```"
+  },
+  {
+    "rule_code": "AL02",
+    "rule_name": "aliasing.column",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Implicit/explicit aliasing of columns.\n\nAliasing of columns to follow preference\n(explicit using an `AS` clause is default).\n\n**Name**: `aliasing.column`\n\n**Aliases**: `L012`\n\n**Groups**: `all`, `core`, `aliasing`\n\n**Configuration**\n\n- `aliasing`: Should alias have an explicit AS or is implicit aliasing required? Must be one of `['implicit', 'explicit']`.\n\n**Anti-pattern**\n\nIn this example, the alias for column `a` is implicit.\n\n```\nSELECT\n    a alias_col\nFROM foo\n```\n\n**Best practice**\n\nAdd `AS` to make it explicit.\n\n```\nSELECT\n    a AS alias_col\nFROM foo\n```"
+  },
+  {
+    "rule_code": "AL03",
+    "rule_name": "aliasing.expression",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Column expression without alias. Use explicitASclause.\n\n**Name**: `aliasing.expression`\n\n**Aliases**: `L013`\n\n**Groups**: `all`, `core`, `aliasing`\n\n**Configuration**\n\n- `allow_scalar`: Whether or not to allow a single element in the  select clause to be without an alias. Must be one of `[True, False]`.\n\n**Anti-pattern**\n\nIn this example, there is no alias for both sums.\n\n```\nSELECT\n    sum(a),\n    sum(b)\nFROM foo\n```\n\n**Best practice**\n\nAdd aliases.\n\n```\nSELECT\n    sum(a) AS a_sum,\n    sum(b) AS b_sum\nFROM foo\n```"
+  },
+  {
+    "rule_code": "AL04",
+    "rule_name": "aliasing.unique.table",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Table aliases should be unique within each clause.\n\nReusing table aliases is very likely a coding error.\n\n**Name**: `aliasing.unique.table`\n\n**Aliases**: `L020`\n\n**Groups**: `all`, `core`, `aliasing`, `aliasing.unique`\n\n**Anti-pattern**\n\nIn this example, the alias `t` is reused for two different tables:\n\n```\nSELECT\n    t.a,\n    t.b\nFROM foo AS t, bar AS t\n\n-- This can also happen when using schemas where the\n-- implicit alias is the table name:\n\nSELECT\n    a,\n    b\nFROM\n    2020.foo,\n    2021.foo\n```\n\n**Best practice**\n\nMake all tables have a unique alias.\n\n```\nSELECT\n    f.a,\n    b.b\nFROM foo AS f, bar AS b\n\n-- Also use explicit aliases when referencing two tables\n-- with the same name from two different schemas.\n\nSELECT\n    f1.a,\n    f2.b\nFROM\n    2020.foo AS f1,\n    2021.foo AS f2\n```"
+  },
+  {
+    "rule_code": "AL05",
+    "rule_name": "aliasing.unused",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Tables should not be aliased if that alias is not used.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `aliasing.unused`\n\n**Aliases**: `L025`\n\n**Groups**: `all`, `core`, `aliasing`\n\n**Configuration**\n\n- `alias_case_check`: How to handle comparison casefolding in an alias. Must be one of `['dialect', 'case_insensitive', 'quoted_cs_naked_upper', 'quoted_cs_naked_lower', 'case_sensitive']`.\n\n**Anti-pattern**\n\n```\nSELECT\n    a\nFROM foo AS zoo\n```\n\n**Best practice**\n\nUse the alias or remove it. An unused alias makes code\nharder to read without changing any functionality.\n\n```\nSELECT\n    zoo.a\nFROM foo AS zoo\n\n-- Alternatively...\n\nSELECT\n    a\nFROM foo\n```"
+  },
+  {
+    "rule_code": "AL06",
+    "rule_name": "aliasing.length",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Enforce table alias lengths in from clauses and join conditions.\n\n**Name**: `aliasing.length`\n\n**Aliases**: `L066`\n\n**Groups**: `all`, `core`, `aliasing`\n\n**Configuration**\n\n- `max_alias_length`: The maximum length of an alias to allow without raising a violation. Must be one of `range(0, 1000)`.\n- `min_alias_length`: The minimum length of an alias to allow without raising a violation. Must be one of `range(0, 1000)`.\n\n**Anti-pattern**\n\nIn this example, alias `o` is used for the orders table.\n\n```\nSELECT\n    SUM(o.amount) as order_amount,\nFROM orders as o\n```\n\n**Best practice**\n\nAvoid aliases. Avoid short aliases when aliases are necessary.\n\nSee also: AL07.\n\n```\nSELECT\n    SUM(orders.amount) as order_amount,\nFROM orders\n\nSELECT\n    replacement_orders.amount,\n    previous_orders.amount\nFROM\n    orders AS replacement_orders\nJOIN\n    orders AS previous_orders\n    ON replacement_orders.id = previous_orders.replacement_id\n```"
+  },
+  {
+    "rule_code": "AL07",
+    "rule_name": "aliasing.forbid",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Avoid table aliases in from clauses and join conditions.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `aliasing.forbid`\n\n**Aliases**: `L031`\n\n**Groups**: `all`, `aliasing`\n\n**Configuration**\n\n- `force_enable`: Run this rule even for dialects where this rule is disabled by default. Must be one of `[True, False]`.\n\nNote\n\nThis rule was taken from the [dbt Style Guide](https://github.com/dbt-labs/corp/blob/main/dbt_style_guide.md)\nwhich notes that:\n\n> Avoid table aliases in join conditions (especially initialisms) - it’s\n> harder to understand what the table called “c” is compared to “customers”.\n\nThis rule is controversial and for many larger databases avoiding alias is\nneither realistic nor desirable. In particular for BigQuery due to the\ncomplexity of backtick requirements and determining whether a name refers\nto a project or dataset so automated fixes can potentially break working\nSQL code. For most users AL06 is likely a more appropriate\nlinting rule to drive a sensible behaviour around aliasing.\n\nThe stricter treatment of aliases in this rule may be useful for more\nfocused projects, or temporarily as a refactoring tool because the\n`fix` routine of the rule can remove aliases.\n\nThis rule is disabled by default for all dialects it can be enabled with\nthe `force_enable = True` flag.\n\n**Anti-pattern**\n\nIn this example, alias `o` is used for the orders table, and `c` is used for\n`customers` table.\n\n```\nSELECT\n    COUNT(o.customer_id) as order_amount,\n    c.name\nFROM orders as o\nJOIN customers as c on o.id = c.user_id\n```\n\n**Best practice**\n\nAvoid aliases.\n\n```\nSELECT\n    COUNT(orders.customer_id) as order_amount,\n    customers.name\nFROM orders\nJOIN customers on orders.id = customers.user_id\n\n-- Self-join will not raise issue\n\nSELECT\n    table1.a,\n    table_alias.b,\nFROM\n    table1\n    LEFT JOIN table1 AS table_alias ON\n        table1.foreign_key = table_alias.foreign_key\n```"
+  },
+  {
+    "rule_code": "AL08",
+    "rule_name": "aliasing.unique.column",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Column aliases should be unique within each clause.\n\nReusing column aliases is very likely a coding error. Note that while\nin many dialects, quoting an identifier makes it case-sensitive\nthis rule always compares in a case-insensitive way. This is because\ncolumns with the same name, but different case, are still confusing\nand potentially ambiguous to other readers.\n\nIn situations where it is *necessary* to have columns with the same\nname (whether they differ in case or not) we recommend disabling this\nrule for either just the line, or the whole file.\n\n**Name**: `aliasing.unique.column`\n\n**Groups**: `all`, `core`, `aliasing`, `aliasing.unique`\n\n**Anti-pattern**\n\nIn this example, the alias `foo` is reused for two different columns:\n\n```\nSELECT\n    a as foo,\n    b as foo\nFROM tbl;\n\n-- This can also happen when referencing the same column\n-- column twice, or aliasing an expression to the same\n-- name as a column:\n\nSELECT\n    foo,\n    foo,\n    a as foo\nFROM tbl;\n```\n\n**Best practice**\n\nMake all columns have a unique alias.\n\n```\nSELECT\n    a as foo,\n    b as bar\nFROM tbl;\n\n-- Avoid also using the same column twice unless aliased:\n\nSELECT\n    foo as foo1,\n    foo as foo2,\n    a as foo3\nFROM tbl;\n```"
+  },
+  {
+    "rule_code": "AL09",
+    "rule_name": "aliasing.self_alias.column",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Column aliases should not alias to itself, i.e. self-alias.\n\nRenaming the column to itself is a redundant piece of SQL,\nwhich doesn’t affect its functionality. This rule only applies\nwhen aliasing to an exact copy of the column reference (e.g.\n`foo as foo` or `\"BAR\" as \"BAR\"`, see note below on\nmore complex examples). Aliases which effectively change the casing of\nan identifier are still allowed.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `aliasing.self_alias.column`\n\n**Groups**: `all`, `core`, `aliasing`\n\nNote\n\nThis rule works in conjunction with references.quoting\n(RF06) and capitalisation.identifiers\n(CP02) to handle self aliases with mixed quoting\nand casing. In the situation that these two rules are not enabled\nthen this rule will only fix the strict case where the quoting\nand casing of the alias and reference are the same.\n\nIf those two rules are enabled, the fixes applied may result in a\nsituation where this rule can kick in as a secondary effect. For\nexample this Snowflake query:\n\n```\n-- Original Query. AL09 will not trigger because casing and\n-- quoting are different. RF06 will however fix the unnecessary\n-- quoting of \"COL\".\nSELECT \"COL\" AS col FROM table;\n-- After RF06, the query will look like this, at which point\n-- CP02 will see the inconsistent capitalisation. Depending\n-- on the configuration it will change one of the identifiers.\n-- Let's assume the default configuration of \"consistent\".\nSELECT COL AS col FROM table;\n-- After CP02, the alias and the reference will be the same\n-- and at this point AL09 can take over and remove the alias.\nSELECT COL AS COL FROM table;\n-- ..resulting in:\nSELECT COL FROM table;\n```\n\nThis interdependence between the rules, and the configuration\noptions offered by each one means a variety of outcomes can be\nachieved by enabling and disabling each one. See\n[Enabling and Disabling Rules](/rule_configuration.html#ruleselection) and [Rule Configuration](/rule_configuration.html#ruleconfig) for more details.\n\n**Anti-pattern**\n\nAliasing the column to itself, where not necessary for changing the case\nof an identifier.\n\n```\nSELECT\n    col AS col,\n    \"Col\" AS \"Col\",\n    COL AS col\nFROM table;\n```\n\n**Best practice**\n\nNot to use alias to rename the column to its original name.\nSelf-aliasing leads to redundant code without changing any functionality,\nunless used to effectively change the case of the identifier.\n\n```\nSELECT\n    col,\n    \"Col\"\n    COL,\nFROM table;\n\n-- Re-casing aliasing is still allowed where necessary, i.e.\nSELECT\n    col as \"Col\",\n    \"col\" as \"COL\"\nFROM table;\n```"
+  },
+  {
+    "rule_code": "AL10",
+    "rule_name": "aliasing.required",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Derived tables must have an alias.\n\nA derived table (subquery in a `FROM` clause) without an alias will\ncause a syntax error in most SQL dialects including MySQL, PostgreSQL,\nand T-SQL.\n\n**Name**: `aliasing.required`\n\n**Groups**: `all`, `core`, `aliasing`\n\n**Anti-pattern**\n\nA subquery in a `FROM` clause without an alias.\n\n```\nSELECT *\nFROM (\n    SELECT 1 AS a\n)\n```\n\n**Best practice**\n\nAdd an alias to the derived table.\n\n```\nSELECT *\nFROM (\n    SELECT 1 AS a\n) AS derived\n```"
+  },
+  {
+    "rule_code": "AM01",
+    "rule_name": "ambiguous.distinct",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Ambiguous use ofDISTINCTin aSELECTstatement withGROUPBY.\n\nWhen using `GROUP BY` a DISTINCT` clause should not be necessary as every\nnon-distinct `SELECT` clause must be included in the `GROUP BY` clause.\n\n**Name**: `ambiguous.distinct`\n\n**Aliases**: `L021`\n\n**Groups**: `all`, `core`, `ambiguous`\n\n**Anti-pattern**\n\n`DISTINCT` and `GROUP BY` are conflicting.\n\n```\nSELECT DISTINCT\n    a\nFROM foo\nGROUP BY a\n```\n\n**Best practice**\n\nRemove `DISTINCT` or `GROUP BY`. In our case, removing `GROUP BY` is better.\n\n```\nSELECT DISTINCT\n    a\nFROM foo\n```"
+  },
+  {
+    "rule_code": "AM02",
+    "rule_name": "ambiguous.union",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### UNION[DISTINCT|ALL]is preferred over justUNION.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `ambiguous.union`\n\n**Aliases**: `L033`\n\n**Groups**: `all`, `core`, `ambiguous`\n\nNote\n\nThis rule is only enabled for dialects that support `UNION` and\n`UNION DISTINCT` (`ansi`, `bigquery`, `clickhouse`,\n`databricks`, `db2`, `hive`, `mysql`, `redshift`,\n`snowflake`, and `trino`).\n\n**Anti-pattern**\n\nIn this example, `UNION DISTINCT` should be preferred over `UNION`, because\nexplicit is better than implicit.\n\n```\nSELECT a, b FROM table_1\nUNION\nSELECT a, b FROM table_2\n```\n\n**Best practice**\n\nSpecify `DISTINCT` or `ALL` after `UNION` (note that `DISTINCT` is the\ndefault behavior).\n\n```\nSELECT a, b FROM table_1\nUNION DISTINCT\nSELECT a, b FROM table_2\n```"
+  },
+  {
+    "rule_code": "AM03",
+    "rule_name": "ambiguous.order_by",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Ambiguous ordering directions for columns in order by clause.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `ambiguous.order_by`\n\n**Aliases**: `L037`\n\n**Groups**: `all`, `ambiguous`\n\n**Anti-pattern**\n\n```\nSELECT\n    a, b\nFROM foo\nORDER BY a, b DESC\n```\n\n**Best practice**\n\nIf any columns in the `ORDER BY` clause specify `ASC` or `DESC`, they should\nall do so.\n\n```\nSELECT\n    a, b\nFROM foo\nORDER BY a ASC, b DESC\n```"
+  },
+  {
+    "rule_code": "AM04",
+    "rule_name": "ambiguous.column_count",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Query produces an unknown number of result columns.\n\n**Name**: `ambiguous.column_count`\n\n**Aliases**: `L044`\n\n**Groups**: `all`, `ambiguous`\n\n**Anti-pattern**\n\nQuerying all columns using `*` produces a query result where the number\nor ordering of columns changes if the upstream table’s schema changes.\nThis should generally be avoided because it can cause slow performance,\ncause important schema changes to go undetected, or break production code.\nFor example:\n\n- If a query does `SELECT t.*` and is expected to return columns `a`, `b`,\nand `c`, the actual columns returned will be wrong/different if columns\nare added to or deleted from the input table.\n- `UNION` and `DIFFERENCE` clauses require the inputs have the same number\nof columns (and compatible types).\n- `JOIN` queries may break due to new column name conflicts, e.g. the\nquery references a column `c` which initially existed in only one input\ntable but a column of the same name is added to another table.\n- `CREATE TABLE (<<column schema>>) AS SELECT *`\n\n```\nWITH cte AS (\n    SELECT * FROM foo\n)\n\nSELECT * FROM cte\nUNION\nSELECT a, b FROM t\n```\n\n**Best practice**\n\nSomewhere along the “path” to the source data, specify columns explicitly.\n\n```\nWITH cte AS (\n    SELECT * FROM foo\n)\n\nSELECT a, b FROM cte\nUNION\nSELECT a, b FROM t\n```"
+  },
+  {
+    "rule_code": "AM05",
+    "rule_name": "ambiguous.join",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Join clauses should be fully qualified.\n\nBy default this rule is configured to enforce fully qualified `INNER JOIN`\nclauses, but not `[LEFT/RIGHT/FULL] OUTER JOIN`. If you prefer a stricter\nlint then this is configurable.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `ambiguous.join`\n\n**Aliases**: `L051`\n\n**Groups**: `all`, `ambiguous`\n\n**Configuration**\n\n- `fully_qualify_join_types`: Which types of JOIN clauses should be fully qualified? Must be one of `['inner', 'outer', 'both']`.\n\n**Anti-pattern**\n\nA join is used without specifying the **kind** of join.\n\n```\nSELECT\n     foo\n FROM bar\n JOIN baz;\n```\n\n**Best practice**\n\nUse `INNER JOIN` rather than `JOIN`.\n\n```\nSELECT\n     foo\n FROM bar\n INNER JOIN baz;\n```"
+  },
+  {
+    "rule_code": "AM06",
+    "rule_name": "ambiguous.column_references",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Inconsistent column references inGROUPBY/ORDERBYclauses.\n\n**Name**: `ambiguous.column_references`\n\n**Aliases**: `L054`\n\n**Groups**: `all`, `core`, `ambiguous`\n\n**Configuration**\n\n- `group_by_and_order_by_style`: The expectation for using explicit column name references or implicit positional references. Must be one of `['consistent', 'implicit', 'explicit']`.\n\nNote\n\n`ORDER BY` clauses from `WINDOW` clauses are ignored by this rule.\n\n**Anti-pattern**\n\nA mix of implicit and explicit column references are used in a `GROUP BY`\nclause.\n\n```\nSELECT\n     foo,\n     bar,\n     sum(baz) AS sum_value\n FROM fake_table\n GROUP BY\n     foo, 2;\n\n -- The same also applies to column\n -- references in ORDER BY clauses.\n\n SELECT\n     foo,\n     bar\n FROM fake_table\n ORDER BY\n     1, bar;\n```\n\n**Best practice**\n\nReference all `GROUP BY`/`ORDER BY` columns either by name or by position.\n\n```\n-- GROUP BY: Explicit\n SELECT\n     foo,\n     bar,\n     sum(baz) AS sum_value\n FROM fake_table\n GROUP BY\n     foo, bar;\n\n -- ORDER BY: Explicit\n SELECT\n     foo,\n     bar\n FROM fake_table\n ORDER BY\n     foo, bar;\n\n -- GROUP BY: Implicit\n SELECT\n     foo,\n     bar,\n     sum(baz) AS sum_value\n FROM fake_table\n GROUP BY\n     1, 2;\n\n -- ORDER BY: Implicit\n SELECT\n     foo,\n     bar\n FROM fake_table\n ORDER BY\n     1, 2;\n```"
+  },
+  {
+    "rule_code": "AM07",
+    "rule_name": "ambiguous.set_columns",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Queries within set query produce different numbers of columns.\n\n**Name**: `ambiguous.set_columns`\n\n**Aliases**: `L068`\n\n**Groups**: `all`, `ambiguous`\n\n**Anti-pattern**\n\nWhen writing set expressions, all queries must return the same number of columns.\n\n```\nWITH cte AS (\n    SELECT\n        a,\n        b\n    FROM foo\n)\nSELECT * FROM cte\nUNION\nSELECT\n    c,\n    d,\n    e\n FROM t\n```\n\n**Best practice**\n\nAlways specify columns when writing set queries\nand ensure that they all seleect same number of columns\n\n```\nWITH cte AS (\n    SELECT a, b FROM foo\n)\nSELECT\n    a,\n    b\nFROM cte\nUNION\nSELECT\n    c,\n    d\nFROM t\n```"
+  },
+  {
+    "rule_code": "AM08",
+    "rule_name": "ambiguous.join_condition",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Implicit cross join detected.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `ambiguous.join_condition`\n\n**Groups**: `all`, `ambiguous`\n\n**Anti-pattern**\n\nCross joins are valid, but rare in the wild - and more often created by mistake\nthan on purpose. This rule catches situations where a cross join has been specified,\nbut not explicitly and so the risk of a mistaken cross join is highly likely.\n\n```\nSELECT\n     foo\n FROM bar\n JOIN baz;\n```\n\n**Best practice**\n\nUse CROSS JOIN.\n\n```\nSELECT\n     foo\n FROM bar\n CROSS JOIN baz;\n```"
+  },
+  {
+    "rule_code": "AM09",
+    "rule_name": "ambiguous.order_by_limit",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Use of LIMIT and OFFSET without ORDER BY may lead to non-deterministic results.\n\nWhen using `LIMIT` or `OFFSET`, it’s generally recommended to include\nan `ORDER BY` clause to ensure deterministic results.\n\n**Name**: `ambiguous.order_by_limit`\n\n**Groups**: `all`, `ambiguous`\n\n**Anti-pattern**\n\nThe following query has LIMIT and OFFSET without ORDER BY, which may return\ndifferent results in successive executions.\n\n```\nSELECT *\nFROM foo\nLIMIT 10 OFFSET 5;\n```\n\n**Best practice**\n\nInclude an `ORDER BY` clause:\n\n```\nSELECT *\nFROM foo\nORDER BY id\nLIMIT 10 OFFSET 5;\n```"
+  },
+  {
+    "rule_code": "CP01",
+    "rule_name": "capitalisation.keywords",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Inconsistent capitalisation of keywords.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `capitalisation.keywords`\n\n**Aliases**: `L010`\n\n**Groups**: `all`, `core`, `capitalisation`\n\n**Configuration**\n\n- `capitalisation_policy`: The capitalisation policy to enforce. Must be one of `['consistent', 'upper', 'lower', 'capitalise']`.\n- `ignore_words`: Comma separated list of words to ignore from rule.\n- `ignore_words_regex`: Words to ignore from rule if they are a partial match for the regular expression. To ignore only full matches you can use `^` (beginning of text) and `$` (end of text). Due to regular expression operator precedence, it is good practice to use parentheses around everything between `^` and `$`.\n\n**Anti-pattern**\n\nIn this example, `select` is in lower-case whereas `FROM` is in upper-case.\n\n```\nselect\n    a\nFROM foo\n```\n\n**Best practice**\n\nMake all keywords either in upper-case or in lower-case.\n\n```\nSELECT\n    a\nFROM foo\n\n-- Also good\n\nselect\n    a\nfrom foo\n```"
+  },
+  {
+    "rule_code": "CP02",
+    "rule_name": "capitalisation.identifiers",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Inconsistent capitalisation of unquoted identifiers.\n\nThis rule applies to all unquoted identifiers, whether references\nor aliases, and whether they refer to columns or other objects (such\nas tables or schemas).\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `capitalisation.identifiers`\n\n**Aliases**: `L014`\n\n**Groups**: `all`, `core`, `capitalisation`\n\n**Configuration**\n\n- `extended_capitalisation_policy`: The capitalisation policy to enforce, extended with PascalCase, snake_case, and camelCase. This is separate from `capitalisation_policy` as it should not be applied to keywords.Camel, Pascal, and Snake will never be inferred when the policy is set to consistent. This is because snake can cause destructive changes to the identifier, and unlinted code is too easily mistaken for camel and pascal. If, when set to consistent, no consistent case is found, it will default to upper. Must be one of `['consistent', 'upper', 'lower', 'pascal', 'capitalise', 'snake', 'camel']`.\n- `ignore_words`: Comma separated list of words to ignore from rule.\n- `ignore_words_regex`: Words to ignore from rule if they are a partial match for the regular expression. To ignore only full matches you can use `^` (beginning of text) and `$` (end of text). Due to regular expression operator precedence, it is good practice to use parentheses around everything between `^` and `$`.\n- `unquoted_identifiers_policy`: Types of unquoted identifiers to flag violations for. Must be one of `['all', 'aliases', 'column_aliases', 'table_aliases']`.\n\nNote\n\nIn **most** dialects, unquoted identifiers are treated as case-insensitive\nand so the fixes proposed by this rule do not change the interpretation\nof the query. **HOWEVER**, some databases (notably Google BigQuery,\nTrino and ClickHouse) do take the casing\nof *unquoted* identifiers into account when determining the casing of the column\nheading in the *result*.\n\nAs this feature is only present in a few dialects, and not widely understood\nby users, we regard it as *an antipattern*. It is more widely understood that\nif the case of an identifier *matters*, then it should be quoted. If you, or\nyour organisation, do wish to rely on this feature, we recommend that you\ndisabled this rule (see [Enabling and Disabling Rules](/rule_configuration.html#ruleselection)).\n\n**Anti-pattern**\n\nIn this example, unquoted identifier `a` is in lower-case but\n`B` is in upper-case.\n\n```\nselect\n    a,\n    B\nfrom foo\n```\n\nIn this more complicated example, there are a mix of capitalisations\nin both reference and aliases of columns and tables. That inconsistency\nis acceptable when those identifiers are quoted, but not when unquoted.\n\n```\nselect\n    col_1 + Col_2 as COL_3,\n    \"COL_4\" as Col_5\nfrom Foo as BAR\n```\n\n**Best practice**\n\nEnsure all unquoted identifiers are either in upper-case or in lower-case.\n\n```\nselect\n    a,\n    b\nfrom foo;\n\n-- ...also good...\n\nselect\n    A,\n    B\nfrom foo;\n\n--- ...or for comparison with our more complex example, this too:\n\nselect\n    col_1 + col_2 as col_3,\n    \"COL_4\" as col_5\nfrom foo as bar\n```"
+  },
+  {
+    "rule_code": "CP03",
+    "rule_name": "capitalisation.functions",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Inconsistent capitalisation of function names.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `capitalisation.functions`\n\n**Aliases**: `L030`\n\n**Groups**: `all`, `core`, `capitalisation`\n\n**Configuration**\n\n- `extended_capitalisation_policy`: The capitalisation policy to enforce, extended with PascalCase, snake_case, and camelCase. This is separate from `capitalisation_policy` as it should not be applied to keywords.Camel, Pascal, and Snake will never be inferred when the policy is set to consistent. This is because snake can cause destructive changes to the identifier, and unlinted code is too easily mistaken for camel and pascal. If, when set to consistent, no consistent case is found, it will default to upper. Must be one of `['consistent', 'upper', 'lower', 'pascal', 'capitalise', 'snake', 'camel']`.\n- `ignore_words`: Comma separated list of words to ignore from rule.\n- `ignore_words_regex`: Words to ignore from rule if they are a partial match for the regular expression. To ignore only full matches you can use `^` (beginning of text) and `$` (end of text). Due to regular expression operator precedence, it is good practice to use parentheses around everything between `^` and `$`.\n\n**Anti-pattern**\n\nIn this example, the two `SUM` functions don’t have the same capitalisation.\n\n```\nSELECT\n    sum(a) AS aa,\n    SUM(b) AS bb\nFROM foo\n```\n\n**Best practice**\n\nMake the case consistent.\n\n```\nSELECT\n    sum(a) AS aa,\n    sum(b) AS bb\nFROM foo\n```"
+  },
+  {
+    "rule_code": "CP04",
+    "rule_name": "capitalisation.literals",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Inconsistent capitalisation of boolean/null literal.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `capitalisation.literals`\n\n**Aliases**: `L040`\n\n**Groups**: `all`, `core`, `capitalisation`\n\n**Configuration**\n\n- `capitalisation_policy`: The capitalisation policy to enforce. Must be one of `['consistent', 'upper', 'lower', 'capitalise']`.\n- `ignore_words`: Comma separated list of words to ignore from rule.\n- `ignore_words_regex`: Words to ignore from rule if they are a partial match for the regular expression. To ignore only full matches you can use `^` (beginning of text) and `$` (end of text). Due to regular expression operator precedence, it is good practice to use parentheses around everything between `^` and `$`.\n\n**Anti-pattern**\n\nIn this example, `null` and `false` are in lower-case whereas `TRUE` is in\nupper-case.\n\n```\nselect\n    a,\n    null,\n    TRUE,\n    false\nfrom foo\n```\n\n**Best practice**\n\nEnsure all literal `null`/`true`/`false` literals are consistently\nupper or lower case\n\n```\nselect\n    a,\n    NULL,\n    TRUE,\n    FALSE\nfrom foo\n\n-- Also good\n\nselect\n    a,\n    null,\n    true,\n    false\nfrom foo\n```"
+  },
+  {
+    "rule_code": "CP05",
+    "rule_name": "capitalisation.types",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Inconsistent capitalisation of datatypes.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `capitalisation.types`\n\n**Aliases**: `L063`\n\n**Groups**: `all`, `core`, `capitalisation`\n\n**Configuration**\n\n- `extended_capitalisation_policy`: The capitalisation policy to enforce, extended with PascalCase, snake_case, and camelCase. This is separate from `capitalisation_policy` as it should not be applied to keywords.Camel, Pascal, and Snake will never be inferred when the policy is set to consistent. This is because snake can cause destructive changes to the identifier, and unlinted code is too easily mistaken for camel and pascal. If, when set to consistent, no consistent case is found, it will default to upper. Must be one of `['consistent', 'upper', 'lower', 'pascal', 'capitalise', 'snake', 'camel']`.\n- `ignore_words`: Comma separated list of words to ignore from rule.\n- `ignore_words_regex`: Words to ignore from rule if they are a partial match for the regular expression. To ignore only full matches you can use `^` (beginning of text) and `$` (end of text). Due to regular expression operator precedence, it is good practice to use parentheses around everything between `^` and `$`.\n\n**Anti-pattern**\n\nIn this example, `int` and `unsigned` are in lower-case whereas\n`VARCHAR` is in upper-case.\n\n```\nCREATE TABLE t (\n    a int unsigned,\n    b VARCHAR(15)\n);\n```\n\n**Best practice**\n\nEnsure all datatypes are consistently upper or lower case\n\n```\nCREATE TABLE t (\n    a INT UNSIGNED,\n    b VARCHAR(15)\n);\n```"
+  },
+  {
+    "rule_code": "CV01",
+    "rule_name": "convention.not_equal",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Consistent usage of!=or<>for “not equal to” operator.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.not_equal`\n\n**Aliases**: `L061`\n\n**Groups**: `all`, `convention`\n\n**Configuration**\n\n- `preferred_not_equal_style`: The style for using not equal to operator. Defaults to `consistent`. Must be one of `['consistent', 'c_style', 'ansi']`.\n\n**Anti-pattern**\n\n```\nSELECT * FROM X WHERE 1 <> 2 AND 3 != 4;\n```\n\n**Best practice**\n\nEnsure all “not equal to” comparisons are consistent, not mixing `!=` and `<>`.\n\n```\nSELECT * FROM X WHERE 1 != 2 AND 3 != 4;\n```"
+  },
+  {
+    "rule_code": "CV02",
+    "rule_name": "convention.coalesce",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### UseCOALESCEinstead ofIFNULLorNVL.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.coalesce`\n\n**Aliases**: `L060`\n\n**Groups**: `all`, `convention`\n\n**Anti-pattern**\n\n`IFNULL` or `NVL` are used to fill `NULL` values.\n\n```\nSELECT ifnull(foo, 0) AS bar,\nFROM baz;\n\nSELECT nvl(foo, 0) AS bar,\nFROM baz;\n```\n\n**Best practice**\n\nUse `COALESCE` instead.\n`COALESCE` is universally supported,\nwhereas Redshift doesn’t support `IFNULL`\nand BigQuery doesn’t support `NVL`.\nAdditionally, `COALESCE` is more flexible\nand accepts an arbitrary number of arguments.\n\n```\nSELECT coalesce(foo, 0) AS bar,\nFROM baz;\n```"
+  },
+  {
+    "rule_code": "CV03",
+    "rule_name": "convention.select_trailing_comma",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Trailing commas within select clause.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.select_trailing_comma`\n\n**Aliases**: `L038`\n\n**Groups**: `all`, `core`, `convention`\n\n**Configuration**\n\n- `select_clause_trailing_comma`: Should trailing commas within select clauses be required or forbidden? Must be one of `['forbid', 'require']`.\n\nNote\n\nFor many database backends this is allowed. For some users\nthis may be something they wish to enforce (in line with\nPython best practice). Many database backends regard this\nas a syntax error, and as such the SQLFluff default is to\nforbid trailing commas in the select clause.\n\n**Anti-pattern**\n\n```\nSELECT\n    a,\n    b,\nFROM foo\n```\n\n**Best practice**\n\n```\nSELECT\n    a,\n    b\nFROM foo\n```"
+  },
+  {
+    "rule_code": "CV04",
+    "rule_name": "convention.count_rows",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Use consistent syntax to express “count number of rows”.\n\n**Note:**\n: If bothprefer_count_1andprefer_count_0are set to true\nthenprefer_count_1has precedence.\n\n`COUNT(*)`, `COUNT(1)`, and even `COUNT(0)` are equivalent syntaxes\nin many SQL engines due to optimizers interpreting these instructions as\n“count number of rows in result”.\n\nThe [ANSI-92](http://msdn.microsoft.com/en-us/library/ms175997.aspx) spec mentions the `COUNT(*)` syntax specifically as\nhaving a special meaning:\n\n> If COUNT(*) is specified, then\n> the result is the cardinality of T.\n\nSo by default, SQLFluff enforces the consistent use of `COUNT(*)`.\n\nIf the SQL engine you work with, or your team, prefers `COUNT(1)` or\n`COUNT(0)` over `COUNT(*)`, you can configure this rule to consistently\nenforce your preference.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.count_rows`\n\n**Aliases**: `L047`\n\n**Groups**: `all`, `core`, `convention`\n\n**Configuration**\n\n- `prefer_count_0`: Should count(0) be preferred over count(*) and count(1)? Must be one of `[True, False]`.\n- `prefer_count_1`: Should count(1) be preferred over count(*) and count(0)? Must be one of `[True, False]`.\n\n**Anti-pattern**\n\n```\nselect\n    count(1)\nfrom table_a\n```\n\n**Best practice**\n\nUse `count(*)` unless specified otherwise by config `prefer_count_1`,\nor `prefer_count_0` as preferred.\n\n```\nselect\n    count(*)\nfrom table_a\n```"
+  },
+  {
+    "rule_code": "CV05",
+    "rule_name": "convention.is_null",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Comparisons with NULL should use “IS” or “IS NOT”.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.is_null`\n\n**Aliases**: `L049`\n\n**Groups**: `all`, `core`, `convention`\n\n**Anti-pattern**\n\nIn this example, the `=` operator is used to check for `NULL` values.\n\n```\nSELECT\n    a\nFROM foo\nWHERE a = NULL\n```\n\n**Best practice**\n\nUse `IS` or `IS NOT` to check for `NULL` values.\n\n```\nSELECT\n    a\nFROM foo\nWHERE a IS NULL\n```"
+  },
+  {
+    "rule_code": "CV06",
+    "rule_name": "convention.terminator",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Statements must end with a semi-colon.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.terminator`\n\n**Aliases**: `L052`\n\n**Groups**: `all`, `convention`\n\n**Configuration**\n\n- `multiline_newline`: Should semi-colons be placed on a new line after multi-line statements? Must be one of `[True, False]`.\n- `require_final_semicolon`: Should final semi-colons be required? (N.B. forcing trailing semi-colons is not recommended for dbt users as it can cause issues when wrapping the query within other SQL queries). Must be one of `[True, False]`.\n\n**Anti-pattern**\n\nA statement is not immediately terminated with a semi-colon. The `•` represents\nspace.\n\n```\nSELECT\n     a\n FROM foo\n\n ;\n\n SELECT\n     b\n FROM bar••;\n```\n\n**Best practice**\n\nImmediately terminate the statement with a semi-colon.\n\n```\nSELECT\n     a\n FROM foo;\n```"
+  },
+  {
+    "rule_code": "CV07",
+    "rule_name": "convention.statement_brackets",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Top-level statements should not be wrapped in brackets.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.statement_brackets`\n\n**Aliases**: `L053`\n\n**Groups**: `all`, `convention`\n\n**Anti-pattern**\n\nA top-level statement is wrapped in brackets.\n\n```\n(SELECT\n     foo\n FROM bar)\n\n -- This also applies to statements containing a sub-query.\n\n (SELECT\n     foo\n FROM (SELECT * FROM bar))\n```\n\n**Best practice**\n\nDon’t wrap top-level statements in brackets.\n\n```\nSELECT\n     foo\n FROM bar\n\n -- Likewise for statements containing a sub-query.\n\n SELECT\n     foo\n FROM (SELECT * FROM bar)\n```"
+  },
+  {
+    "rule_code": "CV08",
+    "rule_name": "convention.left_join",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### UseLEFTJOINinstead ofRIGHTJOIN.\n\n**Name**: `convention.left_join`\n\n**Aliases**: `L055`\n\n**Groups**: `all`, `convention`\n\n**Anti-pattern**\n\n`RIGHT JOIN` is used.\n\n```\nSELECT\n     foo.col1,\n     bar.col2\n FROM foo\n RIGHT JOIN bar\n     ON foo.bar_id = bar.id;\n```\n\n**Best practice**\n\nRefactor and use `LEFT JOIN` instead.\n\n```\nSELECT\n     foo.col1,\n     bar.col2\n FROM bar\n LEFT JOIN foo\n     ON foo.bar_id = bar.id;\n```"
+  },
+  {
+    "rule_code": "CV09",
+    "rule_name": "convention.blocked_words",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Block a list of configurable words from being used.\n\nThis generic rule can be useful to prevent certain keywords, functions, or objects\nfrom being used. Only whole words can be blocked, not phrases, nor parts of words.\n\nThis block list is case insensitive.\n\n**Example use cases**\n\n- We prefer `BOOL` over `BOOLEAN` and there is no existing rule to enforce\nthis. Until such a rule is written, we can add `BOOLEAN` to the deny list\nto cause a linting error to flag this.\n- We have deprecated a schema/table/function and want to prevent it being used\nin future. We can add that to the denylist and then add a `-- noqa: CV09` for\nthe few exceptions that still need to be in the code base for now.\n\n**Name**: `convention.blocked_words`\n\n**Aliases**: `L062`\n\n**Groups**: `all`, `convention`\n\n**Configuration**\n\n- `blocked_regex`: Optional, regex of blocked pattern which should not be used in statements.\n- `blocked_words`: Optional, comma-separated list of blocked words which should not be used in statements.\n- `match_source`: Optional, also match regex of blocked pattern before applying templating.\n\n**Anti-pattern**\n\nIf the `blocked_words` config is set to `deprecated_table,bool` then the\nfollowing will flag:\n\n```\nSELECT * FROM deprecated_table WHERE 1 = 1;\nCREATE TABLE myschema.t1 (a BOOL);\n```\n\n**Best practice**\n\nDo not used any blocked words:\n\n```\nSELECT * FROM another_table WHERE 1 = 1;\nCREATE TABLE myschema.t1 (a BOOLEAN);\n```"
+  },
+  {
+    "rule_code": "CV10",
+    "rule_name": "convention.quoted_literals",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Consistent usage of preferred quotes for quoted literals.\n\nSome databases allow quoted literals to use either single or double quotes.\nPrefer one type of quotes as specified in rule setting, falling back to\nalternate quotes to reduce the need for escapes.\n\nDollar-quoted raw strings are excluded from this rule, as they are mostly used for\nliteral UDF Body definitions.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.quoted_literals`\n\n**Aliases**: `L064`\n\n**Groups**: `all`, `convention`\n\n**Configuration**\n\n- `force_enable`: Run this rule even for dialects where this rule is disabled by default. Must be one of `[True, False]`.\n- `preferred_quoted_literal_style`: Preferred quoting style to use for the quoted literals. If set to `consistent` quoting style is derived from the first quoted literal in the file. Must be one of `['consistent', 'single_quotes', 'double_quotes']`.\n\nNote\n\nThis rule only checks quoted literals and not quoted identifiers as they often\ncannot interchange single and double quotes\n\nThis rule is only enabled for dialects that allow single *and* double quotes for\nquoted literals\n(currently `bigquery`, `databricks`, `hive`, `mysql`, `sparksql`).\nIt can be enabled for other dialects with the `force_enable = True` flag.\n\n**Anti-pattern**\n\n```\nselect\n     \"abc\",\n     'abc',\n     \"\\\"\",\n     \"abc\" = 'abc'\n from foo\n```\n\n**Best practice**\n\nEnsure all quoted literals use preferred quotes, unless escaping can be reduced by\nusing alternate quotes.\n\n```\nselect\n     \"abc\",\n     \"abc\",\n     '\"',\n     \"abc\" = \"abc\"\n from foo\n```"
+  },
+  {
+    "rule_code": "CV11",
+    "rule_name": "convention.casting_style",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Enforce consistent type casting style.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.casting_style`\n\n**Aliases**: `L067`\n\n**Groups**: `all`, `convention`\n\n**Configuration**\n\n- `preferred_type_casting_style`: The expectation for using sql type casting. Must be one of `['consistent', 'shorthand', 'convert', 'cast']`.\n\nNote\n\nThis is only compatible with 2-arguments CONVERT as\nsome dialects allow an optional 3rd argument e.g TSQL,\nwhich cannot be rewritten into CAST.\nThis rule is disabled by default for Teradata because it supports different\ntype casting apart from CONVERT and ::\ne.g DATE ‘2007-01-01’, ‘9999-12-31’ (DATE).\n\n**Anti-pattern**\n\nUsing mixture of CONVERT, :: and CAST when `preferred_type_casting_style`\nconfig is set to `consistent` (default).\n\n```\nSELECT\n    CONVERT(int, 1) AS bar,\n    100::int::text,\n    CAST(10 AS text) AS coo\nFROM foo;\n```\n\n**Best practice**\n\nUse consistent type casting style.\n\n```\nSELECT\n    CAST(1 AS int) AS bar,\n    CAST(CAST(100 AS int) AS text),\n    CAST(10 AS text) AS coo\nFROM foo;\n```"
+  },
+  {
+    "rule_code": "CV12",
+    "rule_name": "convention.join_condition",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### UseJOIN … ON …instead ofWHERE …for join conditions.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `convention.join_condition`\n\n**Groups**: `all`, `convention`\n\n**Anti-pattern**\n\nUsing WHERE clause for join conditions.\n\n```\nSELECT\n    foo.a\n    , bar.b\nFROM foo\nJOIN bar\nWHERE foo.x = bar.y;\n```\n\n**Best practice**\n\nUse JOIN ON clause for join condition.\n\n```\nSELECT\n    foo.a\n    , bar.b\nFROM foo\nJOIN bar\nON foo.x = bar.y;\n```"
+  },
+  {
+    "rule_code": "JJ01",
+    "rule_name": "jinja.padding",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Jinja tags should have a single whitespace on either side.\n\nThis rule is only active if the `jinja` templater (or one of it’s\nsubclasses, like the `dbt` templater) are used for the current file.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `jinja.padding`\n\n**Aliases**: `L046`\n\n**Groups**: `all`, `core`, `jinja`\n\n**Anti-pattern**\n\nJinja tags with either no whitespace or very long whitespace\nare hard to read.\n\n```\nSELECT {{    a     }} from {{ref('foo')}}\n```\n\n**Best practice**\n\nA single whitespace surrounding Jinja tags, alternatively\nlonger gaps containing newlines are acceptable.\n\n```\nSELECT {{ a }} from {{ ref('foo') }};\n SELECT {{ a }} from {{\n     ref('foo')\n }};\n```"
+  },
+  {
+    "rule_code": "LT01",
+    "rule_name": "layout.spacing",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Inappropriate Spacing.\n\nThis rule checks for an enforces the spacing as configured in\n[Configuring Layout](/layout.html#layoutconfig). This includes excessive whitespace,\ntrailing whitespace at the end of a line and also the wrong\nspacing between elements on the line. Because of this wide reach\nyou may find that you wish to add specific configuration in your\nproject to tweak how specific elements are treated. Rather than\nconfiguration on this specific rule, use the sqlfluff.layout\nsection of your configuration file to customise how this rule\noperates.\n\nThe `•` character represents a space in the examples below.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.spacing`\n\n**Aliases**: `L001`, `L005`, `L006`, `L008`, `L023`, `L024`, `L039`, `L048`, `L071`\n\n**Groups**: `all`, `core`, `layout`\n\n**Anti-pattern**\n\n```\nSELECT\n    a,        b(c) as d••\nFROM foo••••\nJOIN bar USING(a)\n```\n\n**Best practice**\n\n- Unless an indent or preceding a comment, whitespace should\nbe a single space.\n- There should also be no trailing whitespace at the ends of lines.\n- There should be a space after `USING` so that it’s not confused\nfor a function.\n\n```\nSELECT\n    a, b(c) as d\nFROM foo\nJOIN bar USING (a)\n```"
+  },
+  {
+    "rule_code": "LT02",
+    "rule_name": "layout.indent",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Incorrect Indentation.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.indent`\n\n**Aliases**: `L002`, `L003`, `L004`\n\n**Groups**: `all`, `core`, `layout`\n\n**Anti-pattern**\n\nThe `•` character represents a space and the `→` character represents a tab.\nIn this example, the third line contains five spaces instead of four and\nthe second line contains two spaces and one tab.\n\n```\nSELECT\n ••→a,\n •••••b\n FROM foo\n```\n\n**Best practice**\n\nChange the indentation to use a multiple of four spaces. This example also\nassumes that the `indent_unit` config value is set to `space`. If it\nhad instead been set to `tab`, then the indents would be tabs instead.\n\n```\nSELECT\n ••••a,\n ••••b\n FROM foo\n```"
+  },
+  {
+    "rule_code": "LT03",
+    "rule_name": "layout.operators",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Operators should follow a standard for being before/after newlines.\n\nThe configuration for whether operators should be `trailing` or\n`leading` is part of [Configuring Layout](/layout.html#layoutconfig). The default configuration is:\n\n```\n[sqlfluff:layout:type:binary_operator]\nline_position = leading\n\n[sqlfluff:layout:type:comparison_operator]\nline_position = leading\n```\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.operators`\n\n**Aliases**: `L007`\n\n**Groups**: `all`, `layout`\n\n**Anti-pattern**\n\nIn this example, if `line_position = leading` (or unspecified, as is the\ndefault), then the operator `+` should not be at the end of the second line.\n\n```\nSELECT\n    a +\n    b\nFROM foo\n```\n\n**Best practice**\n\nIf `line_position = leading` (or unspecified, as this is the default),\nplace the operator after the newline.\n\n```\nSELECT\n    a\n    + b\nFROM foo\n```\n\nIf `line_position = trailing`, place the operator before the newline.\n\n```\nSELECT\n    a +\n    b\nFROM foo\n```"
+  },
+  {
+    "rule_code": "LT04",
+    "rule_name": "layout.commas",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Leading/Trailing comma enforcement.\n\nThe configuration for whether operators should be `trailing` or\n`leading` is part of [Configuring Layout](/layout.html#layoutconfig). The default configuration is:\n\n```\n[sqlfluff:layout:type:comma]\nline_position = trailing\n```\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.commas`\n\n**Aliases**: `L019`\n\n**Groups**: `all`, `layout`\n\n**Anti-pattern**\n\nThere is a mixture of leading and trailing commas.\n\n```\nSELECT\n    a\n    , b,\n    c\nFROM foo\n```\n\n**Best practice**\n\nBy default, SQLFluff prefers trailing commas. However it\nis configurable for leading commas. The chosen style must be used\nconsistently throughout your SQL.\n\n```\nSELECT\n    a,\n    b,\n    c\nFROM foo\n\n-- Alternatively, set the configuration file to 'leading'\n-- and then the following would be acceptable:\n\nSELECT\n    a\n    , b\n    , c\nFROM foo\n```"
+  },
+  {
+    "rule_code": "LT05",
+    "rule_name": "layout.long_lines",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Line is too long.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.long_lines`\n\n**Aliases**: `L016`\n\n**Groups**: `all`, `core`, `layout`\n\n**Configuration**\n\n- `ignore_comment_clauses`: Should comment clauses (e.g. column comments) be ignored when linting line lengths? Must be one of `[True, False]`.\n- `ignore_comment_lines`: Should lines that contain only whitespace and comments be ignored when linting line lengths? Must be one of `[True, False]`."
+  },
+  {
+    "rule_code": "LT06",
+    "rule_name": "layout.functions",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Function name not immediately followed by parenthesis.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.functions`\n\n**Aliases**: `L017`\n\n**Groups**: `all`, `core`, `layout`\n\n**Anti-pattern**\n\nIn this example, there is a space between the function and the parenthesis.\n\n```\nSELECT\n    sum (a)\nFROM foo\n```\n\n**Best practice**\n\nRemove the space between the function and the parenthesis.\n\n```\nSELECT\n    sum(a)\nFROM foo\n```"
+  },
+  {
+    "rule_code": "LT07",
+    "rule_name": "layout.cte_bracket",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### WITHclause closing bracket should be on a new line.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.cte_bracket`\n\n**Aliases**: `L018`\n\n**Groups**: `all`, `core`, `layout`\n\n**Anti-pattern**\n\nIn this example, the closing bracket is on the same line as CTE.\n\n```\nWITH zoo AS (\n     SELECT a FROM foo)\n\n SELECT * FROM zoo\n```\n\n**Best practice**\n\nMove the closing bracket on a new line.\n\n```\nWITH zoo AS (\n    SELECT a FROM foo\n)\n\nSELECT * FROM zoo\n```"
+  },
+  {
+    "rule_code": "LT08",
+    "rule_name": "layout.cte_newline",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Blank line expected but not found after CTE closing bracket.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.cte_newline`\n\n**Aliases**: `L022`\n\n**Groups**: `all`, `core`, `layout`\n\n**Anti-pattern**\n\nThere is no blank line after the CTE closing bracket. In queries with many\nCTEs, this hinders readability.\n\n```\nWITH plop AS (\n    SELECT * FROM foo\n)\nSELECT a FROM plop\n```\n\n**Best practice**\n\nAdd a blank line.\n\n```\nWITH plop AS (\n    SELECT * FROM foo\n)\n\nSELECT a FROM plop\n```"
+  },
+  {
+    "rule_code": "LT09",
+    "rule_name": "layout.select_targets",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Select targets should be on a new line unless there is only one select target.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.select_targets`\n\n**Aliases**: `L036`\n\n**Groups**: `all`, `layout`\n\n**Configuration**\n\n- `single_target_policy`: Treatment of single select targets. `same_line` (default) allows a single select target on the same line as `SELECT`. `new_line` requires even single targets to be on a new line, giving consistent formatting regardless of the number of select targets. Must be one of `['same_line', 'new_line']`.\n- `wildcard_policy`: Treatment of wildcards. Defaults to `single`. Must be one of `['single', 'multiple']`.\n\nNote\n\nBy default, a wildcard (e.g. `SELECT *`) is considered a single select target.\nIf you want it to be treated as multiple select targets, configure\n`wildcard_policy = multiple`.\n\nNote\n\nBy default (`single_target_policy = same_line`), a single select target\nis allowed to remain on the same line as the `SELECT` keyword (e.g.\n`SELECT a FROM foo`). If you want *all* select targets, including single\nones, to be placed on a new line set `single_target_policy = new_line`.\nThis gives consistent formatting regardless of the number of select targets.\n\n**Anti-pattern**\n\nMultiple select targets on the same line.\n\n```\nselect a, b\nfrom foo;\n\n-- Single select target on its own line\n-- (with default ``single_target_policy = same_line``).\n\nSELECT\n    a\nFROM foo;\n```\n\n**Best practice**\n\nMultiple select targets each on their own line.\n\n```\nselect\n    a,\n    b\nfrom foo;\n\n-- Single select target on the same line as the ``SELECT``\n-- keyword (with default ``single_target_policy = same_line``).\n\nSELECT a\nFROM foo;\n\n-- With ``single_target_policy = new_line``, single select\n-- targets must also be on a new line for consistency.\n\nSELECT\n    a\nFROM foo;\n\n-- When select targets span multiple lines, however they\n-- can still be on a new line.\n\nSELECT\n    SUM(\n        1 + SUM(\n            2 + 3\n        )\n    ) AS col\nFROM test_table;\n```"
+  },
+  {
+    "rule_code": "LT10",
+    "rule_name": "layout.select_modifiers",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### SELECTmodifiers (e.g.DISTINCT) must be on the same line asSELECT.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.select_modifiers`\n\n**Aliases**: `L041`\n\n**Groups**: `all`, `core`, `layout`\n\n**Anti-pattern**\n\n```\nselect\n    distinct a,\n    b\nfrom x\n```\n\n**Best practice**\n\n```\nselect distinct\n    a,\n    b\nfrom x\n```"
+  },
+  {
+    "rule_code": "LT11",
+    "rule_name": "layout.set_operators",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Set operators should be surrounded by newlines.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.set_operators`\n\n**Aliases**: `L065`\n\n**Groups**: `all`, `core`, `layout`\n\n**Anti-pattern**\n\nIn this example, UNION ALL is not on a line itself.\n\n```\nSELECT 'a' AS col UNION ALL\nSELECT 'b' AS col\n```\n\n**Best practice**\n\n```\nSELECT 'a' AS col\nUNION ALL\nSELECT 'b' AS col\n```"
+  },
+  {
+    "rule_code": "LT12",
+    "rule_name": "layout.end_of_file",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Files must end with a single trailing newline.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.end_of_file`\n\n**Aliases**: `L009`, `layout.end-of-file`\n\n**Groups**: `all`, `core`, `layout`\n\n**Anti-pattern**\n\nThe content in file does not end with a single trailing newline. The `$`\nrepresents end of file.\n\n```\nSELECT\n     a\n FROM foo$\n\n -- Ending on an indented line means there is no newline\n -- at the end of the file, the • represents space.\n\n SELECT\n ••••a\n FROM\n ••••foo\n ••••$\n\n -- Ending on a semi-colon means the last line is not a\n -- newline.\n\n SELECT\n     a\n FROM foo\n ;$\n\n -- Ending with multiple newlines.\n\n SELECT\n     a\n FROM foo\n\n $\n```\n\n**Best practice**\n\nAdd trailing newline to the end. The `$` character represents end of file.\n\n```\nSELECT\n     a\n FROM foo\n $\n\n -- Ensuring the last line is not indented so is just a\n -- newline.\n\n SELECT\n ••••a\n FROM\n ••••foo\n $\n\n -- Even when ending on a semi-colon, ensure there is a\n -- newline after.\n\n SELECT\n     a\n FROM foo\n ;\n $\n```"
+  },
+  {
+    "rule_code": "LT13",
+    "rule_name": "layout.start_of_file",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Files must not begin with newlines or whitespace.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.start_of_file`\n\n**Aliases**: `L050`\n\n**Groups**: `all`, `layout`\n\n**Anti-pattern**\n\nThe file begins with newlines or whitespace. The `^`\nrepresents the beginning of the file.\n\n```\n^\n\n SELECT\n     a\n FROM foo\n\n -- Beginning on an indented line is also forbidden,\n -- (the • represents space).\n\n ••••SELECT\n ••••a\n FROM\n ••••foo\n```\n\n**Best practice**\n\nStart file on either code or comment. (The `^` represents the beginning\nof the file.)\n\n```\n^SELECT\n     a\n FROM foo\n\n -- Including an initial block comment.\n\n ^/*\n This is a description of my SQL code.\n */\n SELECT\n     a\n FROM\n     foo\n\n -- Including an initial inline comment.\n\n ^--This is a description of my SQL code.\n SELECT\n     a\n FROM\n     foo\n```"
+  },
+  {
+    "rule_code": "LT14",
+    "rule_name": "layout.keyword_newline",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Keyword clauses should follow a standard for being before/after newlines.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.keyword_newline`\n\n**Groups**: `all`, `layout`\n\n**Anti-pattern**\n\nIn this example, the keyword are not at the beginning of or alone on the line.\n\n```\nSELECT 'a' AS col FROM tab WHERE x = 4 ORDER BY y LIMIT 5\n```\n\n**Best practice**\n\n```\nSELECT 'a' AS col\nFROM tab\nWHERE x = 4\nORDER BY y\nLIMIT 5\n```\n\n```\nSELECT 'a' AS col\nFROM\n    tab\nWHERE\n    x = 4\nORDER BY\n    y\nLIMIT\n    5\n```"
+  },
+  {
+    "rule_code": "LT15",
+    "rule_name": "layout.newlines",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Too many consecutive blank lines.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `layout.newlines`\n\n**Groups**: `all`, `layout`\n\n**Configuration**\n\n- `maximum_empty_lines_between_batches`: The maximum number of empty lines allowed between batches in T-SQL. Batches are separated by GO statements. Must be one of `range(0, 1000)`.\n- `maximum_empty_lines_between_statements`: The maximum number of empty lines allowed between statements. Note that currently, the gap _before_ and _after_ the semicolon is considered ‘between’ statements. Must be one of `range(0, 1000)`.\n- `maximum_empty_lines_inside_statements`: The maximum number of empty lines allowed inside statements. Must be one of `range(0, 1000)`.\n\n**Anti-pattern**\n\nIn this example, the maximum number of empty lines inside a statement is set to 0.\n\n```\nSELECT 'a' AS col\nFROM tab\n\nWHERE x = 4\nORDER BY y\n\nLIMIT 5\n;\n```\n\n**Best practice**\n\n```\nSELECT 'a' AS col\nFROM tab\nWHERE x = 4\nORDER BY y\nLIMIT 5\n;\n```"
+  },
+  {
+    "rule_code": "OR01",
+    "rule_name": "oracle.empty_batch",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Remove empty batches.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `oracle.empty_batch`\n\n**Groups**: `all`, `oracle`\n\n**Anti-pattern**\n\nEmpty batches (containing only / statements) should be removed.\n\n```\nSELECT 1 FROM DUAL;\n\n /\n\n /\n```\n\n**Best practice**\n\nRemove empty batches.\n\n```\nSELECT 1 FROM DUAL;\n\n /\n```"
+  },
+  {
+    "rule_code": "RF01",
+    "rule_name": "references.from",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### References cannot reference objects not present inFROMclause.\n\n**Name**: `references.from`\n\n**Aliases**: `L026`\n\n**Groups**: `all`, `core`, `references`\n\n**Configuration**\n\n- `force_enable`: Run this rule even for dialects where this rule is disabled by default. Must be one of `[True, False]`.\n\nNote\n\nThis rule is disabled by default for Athena, BigQuery, Databricks, DuckDB, Hive,\nRedshift, SOQL and SparkSQL due to the support of things like\nstructs and lateral views which trigger false positives. It can be\nenabled with the `force_enable = True` flag.\n\n**Anti-pattern**\n\nIn this example, the reference `vee` has not been declared.\n\n```\nSELECT\n    vee.a\nFROM foo\n```\n\n**Best practice**\n\nRemove the reference.\n\n```\nSELECT\n    a\nFROM foo\n```"
+  },
+  {
+    "rule_code": "RF02",
+    "rule_name": "references.qualification",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### References should be qualified if select has more than one referenced table/view.\n\n**Name**: `references.qualification`\n\n**Aliases**: `L027`\n\n**Groups**: `all`, `references`\n\n**Configuration**\n\n- `subqueries_ignore_external_references`: If `True`, parent query references are not included as potentially ambiguous in subqueries. Defaults to `False`. Must be one of `[True, False]`.\n\nNote\n\nExcept if they’re present in a `USING` clause.\n\n**Anti-pattern**\n\nIn this example, the reference `vee` has not been declared,\nand the variables `a` and `b` are potentially ambiguous.\n\n```\nSELECT a, b\nFROM foo\nLEFT JOIN vee ON vee.a = foo.a\n```\n\n**Best practice**\n\nAdd the references.\n\n```\nSELECT foo.a, vee.b\nFROM foo\nLEFT JOIN vee ON vee.a = foo.a\n```"
+  },
+  {
+    "rule_code": "RF03",
+    "rule_name": "references.consistent",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Column references should be qualified consistently in single table statements.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `references.consistent`\n\n**Aliases**: `L028`\n\n**Groups**: `all`, `references`\n\n**Configuration**\n\n- `force_enable`: Run this rule even for dialects where this rule is disabled by default. Must be one of `[True, False]`.\n- `single_table_references`: The expectation for references in single-table select. Must be one of `['consistent', 'qualified', 'unqualified']`.\n\nNote\n\nFor BigQuery, Hive and Redshift this rule is disabled by default.\nThis is due to historical false positives associated with STRUCT data types.\nThis default behaviour may be changed in the future.\nThe rule can be enabled with the `force_enable = True` flag.\n\n“consistent” will be fixed to “qualified” if inconsistency is found.\n\n**Anti-pattern**\n\nIn this example, only the reference to `b` is qualified.\n\n```\nSELECT\n    a,\n    foo.b\nFROM foo\n```\n\n**Best practice**\n\nEither all column references should be qualified, or all unqualified.\n\n```\nSELECT\n    a,\n    b\nFROM foo\n\n-- Also good\n\nSELECT\n    foo.a,\n    foo.b\nFROM foo\n```"
+  },
+  {
+    "rule_code": "RF04",
+    "rule_name": "references.keywords",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Keywords should not be used as identifiers.\n\nAlthough unreserved keywords can be used as identifiers,\nand reserved words can be used as quoted identifiers,\nbest practice is to avoid where possible, to avoid any\nmisunderstandings as to what the alias represents.\n\n**Name**: `references.keywords`\n\n**Aliases**: `L029`\n\n**Groups**: `all`, `references`\n\n**Configuration**\n\n- `ignore_words`: Comma separated list of words to ignore from rule.\n- `ignore_words_regex`: Words to ignore from rule if they are a partial match for the regular expression. To ignore only full matches you can use `^` (beginning of text) and `$` (end of text). Due to regular expression operator precedence, it is good practice to use parentheses around everything between `^` and `$`.\n- `quoted_identifiers_policy`: Types of quoted identifiers to flag violations for. Must be one of `['all', 'aliases', 'column_aliases', 'table_aliases', 'none']`.\n- `unquoted_identifiers_policy`: Types of unquoted identifiers to flag violations for. Must be one of `['all', 'aliases', 'column_aliases', 'table_aliases']`.\n\nNote\n\nNote that reserved keywords cannot be used as unquoted identifiers\nand will cause parsing errors and so are not covered by this rule.\n\n**Anti-pattern**\n\nIn this example, `SUM` (built-in function) is used as an alias.\n\n```\nSELECT\n    sum.a\nFROM foo AS sum\n```\n\n**Best practice**\n\nAvoid keywords as the name of an alias.\n\n```\nSELECT\n    vee.a\nFROM foo AS vee\n```"
+  },
+  {
+    "rule_code": "RF05",
+    "rule_name": "references.special_chars",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Do not use special characters in identifiers.\n\n**Name**: `references.special_chars`\n\n**Aliases**: `L057`\n\n**Groups**: `all`, `references`\n\n**Configuration**\n\n- `additional_allowed_characters`: Optional list of extra allowed characters, in addition to alphanumerics (A-Z, a-z, 0-9) and underscores.\n- `allow_space_in_identifier`: Should spaces in identifiers be allowed? Must be one of `[True, False]`.\n- `ignore_words`: Comma separated list of words to ignore from rule.\n- `ignore_words_regex`: Words to ignore from rule if they are a partial match for the regular expression. To ignore only full matches you can use `^` (beginning of text) and `$` (end of text). Due to regular expression operator precedence, it is good practice to use parentheses around everything between `^` and `$`.\n- `quoted_identifiers_policy`: Types of quoted identifiers to flag violations for. Must be one of `['all', 'aliases', 'column_aliases', 'table_aliases', 'none']`.\n- `unquoted_identifiers_policy`: Types of unquoted identifiers to flag violations for. Must be one of `['all', 'aliases', 'column_aliases', 'table_aliases']`.\n\n**Anti-pattern**\n\nUsing special characters within identifiers when creating or aliasing objects.\n\n```\nCREATE TABLE DBO.ColumnNames\n(\n    [Internal Space] INT,\n    [Greater>Than] INT,\n    [Less<Than] INT,\n    Number# INT\n)\n```\n\n**Best practice**\n\nIdentifiers should include only alphanumerics and underscores.\n\n```\nCREATE TABLE DBO.ColumnNames\n(\n    [Internal_Space] INT,\n    [GreaterThan] INT,\n    [LessThan] INT,\n    NumberVal INT\n)\n```"
+  },
+  {
+    "rule_code": "RF06",
+    "rule_name": "references.quoting",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Unnecessary quoted identifier.\n\nThis rule will fail if the quotes used to quote an identifier are (un)necessary\ndepending on the `force_quote_identifier` configuration. This rule applies to\nboth column *references* and their *aliases*. The *default* (safe) behaviour is\ndesigned not to unexpectedly corrupt SQL. That means the circumstances in which\nquotes can be safely removed depends on the current dialect would resolve the\nunquoted variant of the identifier (see below for examples).\n\nAdditionally this rule may be configured to a more aggressive setting by setting\n`case_sensitive` to `False`, in which case quotes will be removed\nregardless of the casing of the contained identifier. Any identifiers which contain\nspecial characters, spaces or keywords will still be left quoted. This setting is\nmore appropriate for projects or teams where there is more control over the inputs\nand outputs of queries, and where it’s more viable to institute rules such\nas enforcing that all identifiers are the default casing (and therefore meaning\nthat using quotes to change the case of identifiers is unnecessary).\n\n| Dialect group | ✅ Example where quotes are safe to remove. | ⚠️ Examples where quotes are not safe to remove. |\n| --- | --- | --- |\n| NativelyUPPERCASEdialects e.g. Snowflake, BigQuery,\nTSQL & Oracle. | Identifiers which, without quotes, would resolve to the default\ncasing ofFOOi.e.\"FOO\". | Identifiers where the quotes are necessary to preserve case\n(e.g.\"Foo\"or\"foo\"), or where the identifier\ncontains something invalid without the quotes such as keywords\nor special characters e.g.\"SELECT\",\"WithSpace\"or\"Special&Characters\". |\n| Nativelylowercasedialects e.g. Athena,\nHive & Postgres | Identifiers which, without quotes, would resolve to the default\ncasing offooi.e.\"foo\". | Identifiers where the quotes are necessary to preserve case\n(e.g.\"Foo\"or\"foo\"), or where the identifier\ncontains something invalid without the quotes such as keywords\nor special characters e.g.\"SELECT\",\"WithSpace\"or\"Special&Characters\". |\n| Case insensitive dialects e.g.DuckDBorApache Spark SQL | Any identifiers which are valid without quotes: e.g.\"FOO\",\"foo\",\"Foo\",\"fOo\",FOOandfoowould all resolve to the same object. | Identifiers which contain something invalid without the quotes\nsuch as keywords or special characters e.g.\"SELECT\",\"WithSpace\"or\"Special&Characters\". |\n\nThis rule is closely associated with (and constrained by the same above\nfactors) as aliasing.self_alias.column (AL09).\n\nWhen `prefer_quoted_identifiers = False` (default behaviour), the quotes are\nunnecessary, except for reserved keywords and special characters in identifiers.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `references.quoting`\n\n**Aliases**: `L059`\n\n**Groups**: `all`, `references`\n\n**Configuration**\n\n- `case_sensitive`: If `False`, comparison is done case in-sensitively. Defaults to `True`. Must be one of `[True, False]`.\n- `ignore_words`: Comma separated list of words to ignore from rule.\n- `ignore_words_regex`: Words to ignore from rule if they are a partial match for the regular expression. To ignore only full matches you can use `^` (beginning of text) and `$` (end of text). Due to regular expression operator precedence, it is good practice to use parentheses around everything between `^` and `$`.\n- `prefer_quoted_identifiers`: If `True`, requires every identifier to be quoted. Defaults to `False`. Must be one of `[True, False]`.\n- `prefer_quoted_keyword_style`: Preferred quoting style to use when this rule inserts quoted keyword identifiers. This is only fix-compatible for SQLite. Defaults to `double_quotes`. Must be one of `['double_quotes', 'backticks']`.\n- `prefer_quoted_keywords`: If `True`, requires every keyword used as an identifier to be quoted. Defaults to `False`. Must be one of `[True, False]`.\n\n**Anti-pattern**\n\nIn this example, valid unquoted identifiers,\nthat are not also reserved keywords, are needlessly quoted.\n\n```\nSELECT \"foo\" as \"bar\";  -- For lowercase dialects like Postgres\nSELECT \"FOO\" as \"BAR\";  -- For uppercase dialects like Snowflake\n```\n\n**Best practice**\n\nUse unquoted identifiers where possible.\n\n```\nSELECT foo as bar;  -- For lowercase dialects like Postgres\nSELECT FOO as BAR;  -- For uppercase dialects like Snowflake\n\n-- Note that where the case of the quoted identifier requires\n-- the quotes to remain, or where the identifier cannot be\n-- unquoted because it would be invalid to do so, the quotes\n-- may remain. For example:\nSELECT\n    \"Case_Sensitive_Identifier\" as is_allowed,\n    \"Identifier with spaces or speci@l characters\" as this_too,\n    \"SELECT\" as also_reserved_words\nFROM \"My Table With Spaces\"\n```\n\nWhen `prefer_quoted_identifiers = True`, the quotes are always necessary, no\nmatter if the identifier is valid, a reserved keyword, or contains special\ncharacters.\n\nNote\n\nDue to different quotes being used by different dialects supported by\nSQLFluff, and those quotes meaning different things in different contexts,\nthis mode is generally not `sqlfluff fix` compatible.\nSQLite is a narrow exception for `prefer_quoted_keywords` and supports\nautofix using `prefer_quoted_keyword_style`.\n\n**Anti-pattern**\n\nIn this example, a valid unquoted identifier, that is also not a reserved keyword,\nis required to be quoted.\n\n```\nSELECT 123 as foo\n```\n\n**Best practice**\nUse quoted identifiers.\n\n```\nSELECT 123 as \"foo\" -- For ANSI, ...\n-- or\nSELECT 123 as `foo` -- For BigQuery, MySql, ...\n```"
+  },
+  {
+    "rule_code": "ST01",
+    "rule_name": "structure.else_null",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Do not specifyelsenullin a case when statement (redundant).\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.else_null`\n\n**Aliases**: `L035`\n\n**Groups**: `all`, `structure`\n\n**Anti-pattern**\n\n```\nselect\n    case\n        when name like '%cat%' then 'meow'\n        when name like '%dog%' then 'woof'\n        else null\n    end\nfrom x\n```\n\n**Best practice**\n\nOmit `else null`\n\n```\nselect\n    case\n        when name like '%cat%' then 'meow'\n        when name like '%dog%' then 'woof'\n    end\nfrom x\n```"
+  },
+  {
+    "rule_code": "ST02",
+    "rule_name": "structure.simple_case",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### UnnecessaryCASEstatement.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.simple_case`\n\n**Aliases**: `L043`\n\n**Groups**: `all`, `structure`\n\n**Anti-pattern**\n\n`CASE` statement returns booleans.\n\n```\nselect\n    case\n        when fab > 0 then true\n        else false\n    end as is_fab\nfrom fancy_table\n\n-- This rule can also simplify CASE statements\n-- that aim to fill NULL values.\n\nselect\n    case\n        when fab is null then 0\n        else fab\n    end as fab_clean\nfrom fancy_table\n\n-- This also covers where the case statement\n-- replaces NULL values with NULL values.\n\nselect\n    case\n        when fab is null then null\n        else fab\n    end as fab_clean\nfrom fancy_table\n```\n\n**Best practice**\n\nReduce to `WHEN` condition within `COALESCE` function.\n\n```\nselect\n    coalesce(fab > 0, false) as is_fab\nfrom fancy_table\n\n-- To fill NULL values.\n\nselect\n    coalesce(fab, 0) as fab_clean\nfrom fancy_table\n\n-- NULL filling NULL.\n\nselect fab as fab_clean\nfrom fancy_table\n```"
+  },
+  {
+    "rule_code": "ST03",
+    "rule_name": "structure.unused_cte",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Query defines a CTE (common-table expression) but does not use it.\n\n**Name**: `structure.unused_cte`\n\n**Aliases**: `L045`\n\n**Groups**: `all`, `core`, `structure`\n\n**Anti-pattern**\n\nDefining a CTE that is not used by the query is harmless, but it means\nthe code is unnecessary and could be removed.\n\n```\nWITH cte1 AS (\n  SELECT a\n  FROM t\n),\ncte2 AS (\n  SELECT b\n  FROM u\n)\n\nSELECT *\nFROM cte1\n```\n\n**Best practice**\n\nRemove unused CTEs.\n\n```\nWITH cte1 AS (\n  SELECT a\n  FROM t\n)\n\nSELECT *\nFROM cte1\n```"
+  },
+  {
+    "rule_code": "ST04",
+    "rule_name": "structure.nested_case",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### NestedCASEstatement inELSEclause could be flattened.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.nested_case`\n\n**Aliases**: `L058`\n\n**Groups**: `all`, `structure`\n\n**Anti-pattern**\n\nIn this example, the outer `CASE`’s `ELSE` is an unnecessary, nested `CASE`.\n\n```\nSELECT\n  CASE\n    WHEN species = 'Cat' THEN 'Meow'\n    ELSE\n    CASE\n       WHEN species = 'Dog' THEN 'Woof'\n    END\n  END as sound\nFROM mytable\n```\n\n**Best practice**\n\nMove the body of the inner `CASE` to the end of the outer one.\n\n```\nSELECT\n  CASE\n    WHEN species = 'Cat' THEN 'Meow'\n    WHEN species = 'Dog' THEN 'Woof'\n  END AS sound\nFROM mytable\n```"
+  },
+  {
+    "rule_code": "ST05",
+    "rule_name": "structure.subquery",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Join/From clauses should not contain subqueries. Use CTEs instead.\n\nBy default this rule is configured to allow subqueries within `FROM`\nclauses but not within `JOIN` clauses. If you prefer a stricter lint\nthen this is configurable.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.subquery`\n\n**Aliases**: `L042`\n\n**Groups**: `all`, `structure`\n\n**Configuration**\n\n- `forbid_subquery_in`: Which clauses should be linted for subqueries? Must be one of `['join', 'from', 'both']`.\n\nNote\n\nSome dialects don’t allow CTEs, and for those dialects\nthis rule makes no sense and should be disabled.\n\n**Anti-pattern**\n\n```\nselect\n    a.x, a.y, b.z\nfrom a\njoin (\n    select x, z from b\n) using(x)\n```\n\n**Best practice**\n\n```\nwith c as (\n    select x, z from b\n)\nselect\n    a.x, a.y, c.z\nfrom a\njoin c using(x)\n```"
+  },
+  {
+    "rule_code": "ST06",
+    "rule_name": "structure.column_order",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Select wildcards then simple targets before calculations and aggregates.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.column_order`\n\n**Aliases**: `L034`\n\n**Groups**: `all`, `structure`\n\n**Anti-pattern**\n\n```\nselect\n    a,\n    *,\n    row_number() over (partition by id order by date) as y,\n    b\nfrom x\n```\n\n**Best practice**\n\nOrder `select` targets in ascending complexity\n\n```\nselect\n    *,\n    a,\n    b,\n    row_number() over (partition by id order by date) as y\nfrom x\n```"
+  },
+  {
+    "rule_code": "ST07",
+    "rule_name": "structure.using",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Prefer specifying join keys instead of usingUSING.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.using`\n\n**Aliases**: `L032`\n\n**Groups**: `all`, `structure`\n\nNote\n\nThis rule was originally taken from the [dbt Style Guide](https://github.com/dbt-labs/corp/blob/main/dbt_style_guide.md)\nwhich notes that:\n\n> Certain warehouses have inconsistencies in `USING`\n> results (specifically Snowflake).\n\nIn fact [dbt removed it from their style guide in February 2022](https://github.com/dbt-labs/corp/pull/58). However, some like the\nrule, so for now we will keep it in SQLFluff, but encourage those that\ndo not find value in the rule, to turn it off.\n\nNote\n\nThis rule is disabled for ClickHouse as it supports `USING` without\nbrackets which this rule does not support.\n\n**Anti-pattern**\n\n```\nSELECT\n    table_a.field_1,\n    table_b.field_2\nFROM\n    table_a\nINNER JOIN table_b USING (id)\n```\n\n**Best practice**\n\nSpecify the keys directly\n\n```\nSELECT\n    table_a.field_1,\n    table_b.field_2\nFROM\n    table_a\nINNER JOIN table_b\n    ON table_a.id = table_b.id\n```"
+  },
+  {
+    "rule_code": "ST08",
+    "rule_name": "structure.distinct",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### DISTINCTused with parentheses.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.distinct`\n\n**Aliases**: `L015`\n\n**Groups**: `all`, `structure`, `core`\n\n**Anti-pattern**\n\nIn this example, parentheses are not needed and confuse\n`DISTINCT` with a function. The parentheses can also be misleading\nabout which columns are affected by the `DISTINCT` (all the columns!).\n\n```\nSELECT DISTINCT(a), b FROM foo\n```\n\n**Best practice**\n\nRemove parentheses to be clear that the `DISTINCT` applies to\nboth columns.\n\n```\nSELECT DISTINCT a, b FROM foo\n```"
+  },
+  {
+    "rule_code": "ST09",
+    "rule_name": "structure.join_condition_order",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Joins should list the table referenced earlier/later first.\n\nThis rule will break conditions from join clauses down into subconditions\nusing the “and” and “or” binary operators.\n\nSubconditions that are made up of a qualified column reference,\na comparison operator and another qualified column reference\nare then evaluated to check whether they list the table that was referenced\nearlier - or later, depending on the `preferred_first_table_in_join_clause`\nconfiguration.\n\nSubconditions that do not follow that pattern are ignored by this rule.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.join_condition_order`\n\n**Groups**: `all`, `structure`\n\n**Configuration**\n\n- `preferred_first_table_in_join_clause`: Which table to list first when joining two tables. Defaults to `earlier`. Must be one of `['earlier', 'later']`.\n\nNote\n\nJoins in `WHERE` clauses are currently not supported by this rule.\n\n**Anti-pattern**\n\nIn this example, the tables that were referenced later are listed first\nand the `preferred_first_table_in_join_clause` configuration\nis set to `earlier`.\n\n```\nselect\n    foo.a,\n    foo.b,\n    bar.c\nfrom foo\nleft join bar\n    -- This subcondition does not list\n    -- the table referenced earlier first:\n    on bar.a = foo.a\n    -- Neither does this subcondition:\n    and bar.b = foo.b\n```\n\n**Best practice**\n\nList the tables that were referenced earlier first.\n\n```\nselect\n    foo.a,\n    foo.b,\n    bar.c\nfrom foo\nleft join bar\n    on foo.a = bar.a\n    and foo.b = bar.b\n```"
+  },
+  {
+    "rule_code": "ST10",
+    "rule_name": "structure.constant_expression",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Redundant constant expression.\n\nIncluding an expression that always evaluates to\neither `TRUE` or `FALSE` regardless of the input columns is\nunnecessary and makes statements harder to read and understand.\n\nConstant conditions are sometimes mistakes (by mistyping the column\nname intended), and sometimes the result of incorrect information that\nthey are necessary in some circumstances. In the former case, they can\nsometimes result in a cartesian join if it was supposed to be a join\ncondition. Given the ambiguity of intent, this rule does not suggest\nan automatic fix, and instead invites the user to resolve the problem\nmanually.\n\n**Name**: `structure.constant_expression`\n\n**Groups**: `all`, `structure`\n\n**Anti-pattern**\n\n```\nSELECT *\nFROM my_table\n-- This following WHERE clause is redundant.\nWHERE my_table.col = my_table.col\n```\n\n**Best practice**\n\n```\nSELECT *\nFROM my_table\n-- Replace with a condition that includes meaningful logic,\n-- or remove the condition entirely.\nWHERE my_table.col > 3\n```"
+  },
+  {
+    "rule_code": "ST11",
+    "rule_name": "structure.unused_join",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Joined table not referenced in query.\n\nThis rule will check if any tables are referenced in the\n`FROM` or `JOIN` clause of a `SELECT` statement where no\ncolumns from that table are referenced in any of the other clauses.\nBecause some types of joins are often used as filters or to otherwise\ncontrol granularity without being referenced (e.g. `INNER` and `CROSS`),\nthis rule only applies to explicit `OUTER` joins (i.e. `LEFT`, `RIGHT`,\nand `FULL` joins).\n\nThis rule relies on all of the column references in the `SELECT`\nstatement being qualified with at least the table name, and so is\ndesigned to work alongside references.qualification\n(RF02). This is because, without the knowledge of what\ncolumns exist in each upstream table, the rule is unable to resolve\nwhich table an unqualified column reference is pulled from.\n\nThis rule does not propose a fix because it assumes that an unused\ntable is a mistake, but it doesn’t know whether the mistake was due to the join\nor the failure to use the table.\n\n**Name**: `structure.unused_join`\n\n**Groups**: `all`, `structure`\n\n**Anti-pattern**\n\nIn this example, the table `bar` is included in the `JOIN` clause\nbut not columns from it are referenced in\n\n```\nSELECT\n    foo.a,\n    foo.b\nFROM foo\nLEFT JOIN bar ON foo.a = bar.a\n```\n\n**Best practice**\n\nRemove the join, or use the table.\n\n```\nSELECT foo.a, vee.b\nFROM foo;\n\nSELECT\n    foo.a,\n    foo.b,\n    bar.c\nFROM foo\nLEFT JOIN bar ON foo.a = bar.a\n```\n\nIn the (*very rare*) situations that it is logically necessary to include\na table in a join clause, but not otherwise refer to it (likely for\ngranularity reasons, or as a stepping stone to another table), we recommend\nignoring this rule for that specific line by using `-- noqa: ST11` at\nthe end of the line."
+  },
+  {
+    "rule_code": "ST12",
+    "rule_name": "structure.consecutive_semicolons",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Consecutive semicolons detected.\n\nThis rule flags runs of two or more semicolons (optionally with intervening\nwhitespace/newlines) which usually indicate an empty statement or an\naccidental duplicate terminator.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `structure.consecutive_semicolons`\n\n**Groups**: `all`, `structure`\n\n**Anti-pattern**\n\n```\nSELECT 1;;\n ;;SELECT 2;\n```\n\n**Best practice**\n\nCollapse duplicate semicolons unless intentionally separating batches.\n\n```\nSELECT 1;\n SELECT 2;\n```"
+  },
+  {
+    "rule_code": "TQ01",
+    "rule_name": "tsql.sp_prefix",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### SP_prefix should not be used for user-defined stored procedures in T-SQL.\n\n**Name**: `tsql.sp_prefix`\n\n**Aliases**: `L056`\n\n**Groups**: `all`, `tsql`\n\n**Anti-pattern**\n\nThe `SP_` prefix is used to identify system procedures and can adversely\naffect performance of the user-defined stored procedure. It can also break\nsystem procedures if there is a naming conflict.\n\n```\nCREATE PROCEDURE dbo.sp_pull_data\n AS\n SELECT\n     ID,\n     DataDate,\n     CaseOutput\n FROM table1\n```\n\n**Best practice**\n\nUse a different name for the stored procedure.\n\n```\nCREATE PROCEDURE dbo.pull_data\n AS\n SELECT\n     ID,\n     DataDate,\n     CaseOutput\n FROM table1\n\n -- Alternatively prefix with USP_ to\n -- indicate a user-defined stored procedure.\n\n CREATE PROCEDURE dbo.usp_pull_data\n AS\n SELECT\n     ID,\n     DataDate,\n     CaseOutput\n FROM table1\n```"
+  },
+  {
+    "rule_code": "TQ02",
+    "rule_name": "tsql.procedure_begin_end",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Procedure bodies with multiple statements should be wrapped in BEGIN/END.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `tsql.procedure_begin_end`\n\n**Groups**: `all`, `tsql`\n\n**Anti-pattern**\n\nProcedure bodies with multiple statements should be wrapped in BEGIN/END\nfor clarity and consistency.\n\n```\nCREATE PROCEDURE Reporting.MultipleStatements\n AS\n SELECT\n     [ID],\n     [DataDate],\n     [CaseOutput]\n FROM Table1;\n\n SELECT\n     [ID],\n     [DataDate],\n     [CaseOutput]\n FROM Table2;\n```\n\n**Best practice**\n\nWrap procedure bodies with multiple statements in BEGIN/END blocks.\n\n```\nCREATE PROCEDURE Reporting.MultipleStatements\n AS\n BEGIN\n     SELECT\n         [ID],\n         [DataDate],\n         [CaseOutput]\n     FROM Table1;\n\n     SELECT\n         [ID],\n         [DataDate],\n         [CaseOutput]\n     FROM Table2;\n END\n```"
+  },
+  {
+    "rule_code": "TQ03",
+    "rule_name": "tsql.empty_batch",
+    "category": "sqlfluff",
+    "tags": [
+      "SQL"
+    ],
+    "related": [],
+    "source": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "link": "https://docs.sqlfluff.com/en/stable/reference/rules.html",
+    "content_md": "### Remove empty batches.\n\nThis rule is `sqlfluff fix` compatible.\n\n**Name**: `tsql.empty_batch`\n\n**Groups**: `all`, `tsql`\n\n**Anti-pattern**\n\nEmpty batches (containing only GO statements) should be removed.\n\n```\nCREATE TABLE dbo.test (\n     testcol1 INT NOT NULL,\n     testcol2 INT NOT NULL\n );\n\n GO\n\n GO\n```\n\n**Best practice**\n\nRemove empty batches.\n\n```\nCREATE TABLE dbo.test (\n     testcol1 INT NOT NULL,\n     testcol2 INT NOT NULL\n );\n\n GO\n```"
+  }
+]
